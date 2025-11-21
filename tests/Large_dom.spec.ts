@@ -26,7 +26,8 @@ test.describe('Large & Deep DOM Page Tests', () => {
       page.getByRole('heading', { level: 4, name: 'Siblings', exact: true })).toBeVisible();
   });
 
-  test.only('should render a large table and expose deep cells correctly', async ({ page }) => {
+
+    test('should render a large table and expose deep cells correctly', async ({ page }) => {
 
     //Created a locator called table that targets a <table> element inside an element with class .example.
     const table = page.locator('.example table');
