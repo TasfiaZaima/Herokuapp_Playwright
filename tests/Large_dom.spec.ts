@@ -27,13 +27,13 @@ test.describe('Large & Deep DOM Page Tests', () => {
   });
 
 
-    test('should render a large table and expose deep cells correctly', async ({ page }) => {
+  test('should render a large table and expose deep cells correctly', async ({ page }) => {
 
     //Created a locator called table that targets a <table> element inside an element with class .example.
     const table = page.locator('.example table');
 
-   //Creates another locator rows that finds all <tr> (table row) elements inside the <tbody> of that table.
-   //So rows is basically all body rows of the big table.
+    //Creates another locator rows that finds all <tr> (table row) elements inside the <tbody> of that table.
+    //So rows is basically all body rows of the big table.
 
     const rows = table.locator('tbody tr');
 
@@ -52,19 +52,19 @@ test.describe('Large & Deep DOM Page Tests', () => {
     // Optional: check that each row has multiple columns
     const firstRowCells = rows.nth(0).locator('td');
     const firstRowCellCount = await firstRowCells.count();
-    expect(firstRowCellCount).toBeGreaterThan(10); 
+    expect(firstRowCellCount).toBeGreaterThan(10);
   });
 
-// Explanation of the above table locators: 
-//  `rows.nth(0).locator('td')` | Select first row’s cells  
+  // Explanation of the above table locators: 
+  //  `rows.nth(0).locator('td')` | Select first row’s cells  
 
-    //   rows is a locator containing all table rows <tr>.
-    //  .nth(0) grabs the first row (row index starts at 0).
-    // .locator('td') finds all <td> cells inside that first row.
+  //   rows is a locator containing all table rows <tr>.
+  //  .nth(0) grabs the first row (row index starts at 0).
+  // .locator('td') finds all <td> cells inside that first row.
 
 
-//  `.count()`                  | Count number of columns in that row                               
-//  `.toBeGreaterThan(10)`      | Ensure the row is *wide enough* to be considered a large-deep DOM 
+  //  `.count()`                  | Count number of columns in that row                               
+  //  `.toBeGreaterThan(10)`      | Ensure the row is *wide enough* to be considered a large-deep DOM 
 
 
   test('should allow scrolling and still access a deep cell like 50.50', async ({ page }) => {
